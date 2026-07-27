@@ -1,0 +1,72 @@
+# 📈 LeetCode 53 - Maximum Subarray
+
+## 📌 Problem
+
+Given an integer array `nums`, find the contiguous subarray with the largest sum and return its sum.
+
+---
+
+## 💡 Approach
+
+This solution uses **Kadane's Algorithm**, an efficient dynamic programming technique.
+
+### Algorithm
+
+1. Initialize:
+   - `currentSum` with the first element.
+   - `maxSum` with the first element.
+2. Traverse the array from the second element.
+3. For each element:
+   - Either start a new subarray from the current element.
+   - Or extend the existing subarray.
+4. Update the maximum sum found so far.
+5. Return the maximum subarray sum.
+
+Kadane's Algorithm guarantees the optimal solution in a single pass.
+
+---
+
+## ⏱ Complexity
+
+| Complexity | Value |
+|------------|-------|
+| Time | **O(n)** |
+| Space | **O(1)** |
+
+---
+
+## ☕ Java Solution
+
+```java
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = nums[0];
+        int currentSum = nums[0];
+
+        for (int i = 1; i < nums.length; i++) {
+            currentSum = Math.max(nums[i], currentSum + nums[i]);
+            maxSum = Math.max(maxSum, currentSum);
+        }
+
+        return maxSum;
+    }
+}
+```
+
+---
+
+## 🏷️ Tags
+
+- Dynamic Programming
+- Kadane's Algorithm
+- Array
+- Greedy
+- Algorithms
+
+---
+
+## 🚀 Author
+
+**Aditya Kumar**
+- B.Tech CSE
+- Parul University
