@@ -1,0 +1,75 @@
+# 🔍 LeetCode 35 - Search Insert Position
+
+## 📌 Problem
+Given a sorted array of distinct integers and a target value, return the index if the target is found. Otherwise, return the index where it would be inserted while maintaining the sorted order.
+
+The solution must have **O(log n)** runtime complexity.
+
+---
+
+## 💡 Approach
+
+Use **Binary Search** to efficiently locate the target.
+
+### Algorithm
+1. Initialize `left` and `right`.
+2. Find the middle index.
+3. If `nums[mid] == target`, return `mid`.
+4. If `nums[mid] < target`, search the right half.
+5. Otherwise, search the left half.
+6. If the target is not found, `left` represents the correct insertion position.
+
+---
+
+## ⏱ Complexity
+
+| Complexity | Value |
+|------------|-------|
+| Time | **O(log n)** |
+| Space | **O(1)** |
+
+---
+
+## ☕ Java Solution
+
+```java
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] == target) {
+                return mid;
+            } 
+            else if (nums[mid] < target) {
+                left = mid + 1;
+            } 
+            else {
+                right = mid - 1;
+            }
+        }
+
+        return left;
+    }
+}
+```
+
+---
+
+## 🏷️ Tags
+
+- Binary Search
+- Array
+- Searching
+- Algorithms
+
+---
+
+## 🚀 Author
+
+**Aditya Kumar**
+- B.Tech CSE
+- Parul University
