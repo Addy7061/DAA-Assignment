@@ -1,0 +1,107 @@
+# 🎯 LeetCode 215 - Kth Largest Element in an Array
+
+## 📌 Problem
+
+Given an integer array `nums` and an integer `k`, return the **kth largest** element in the array.
+
+> Note: It is the kth largest element in the sorted order, **not** the kth distinct element.
+
+The challenge is to solve the problem **without fully sorting the array**.
+
+---
+
+## 💡 Approach
+
+This solution uses the **Quick Select** algorithm.
+
+### Algorithm
+
+1. Convert the kth largest index into the corresponding sorted index:
+   - `target = nums.length - k`
+2. Choose the last element as the pivot.
+3. Partition the array so that:
+   - Elements smaller than or equal to the pivot are placed on the left.
+   - Larger elements are placed on the right.
+4. Check the pivot position:
+   - If it matches the target index, return the value.
+   - Otherwise, search only the required half.
+5. Repeat until the target index is found.
+
+Quick Select avoids sorting the entire array, making it more efficient on average.
+
+---
+
+## ⏱ Complexity
+
+| Complexity | Value |
+|------------|-------|
+| Average Time | **O(n)** |
+| Worst Time | **O(n²)** |
+| Space | **O(1)** |
+
+---
+
+## ☕ Java Solution
+
+```java
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+        int target = nums.length - k;
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left <= right) {
+            int pivotIndex = partition(nums, left, right);
+
+            if (pivotIndex == target) {
+                return nums[pivotIndex];
+            } else if (pivotIndex < target) {
+                left = pivotIndex + 1;
+            } else {
+                right = pivotIndex - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    private int partition(int[] nums, int left, int right) {
+        int pivot = nums[right];
+        int i = left;
+
+        for (int j = left; j < right; j++) {
+            if (nums[j] <= pivot) {
+                swap(nums, i, j);
+                i++;
+            }
+        }
+
+        swap(nums, i, right);
+        return i;
+    }
+
+    private void swap(int[] nums, int i, int j) {
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
+    }
+}
+```
+
+---
+
+## 🏷️ Tags
+
+- Quick Select
+- Partition
+- Array
+- Divide and Conquer
+- Algorithms
+
+---
+
+## 🚀 Author
+
+**Aditya Kumar**
+- B.Tech CSE
+- Parul University
