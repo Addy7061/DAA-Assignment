@@ -1,0 +1,96 @@
+# 🔍 704. Binary Search
+
+## 📌 Problem
+Given a sorted integer array `nums` and an integer `target`, return the index of `target` if it exists. Otherwise, return `-1`.
+
+The solution must have **O(log n)** time complexity.
+
+### Example 1
+Input:
+nums = [-1,0,3,5,9,12]
+target = 9
+
+Output:
+4
+
+### Example 2
+Input:
+nums = [-1,0,3,5,9,12]
+target = 2
+
+Output:
+-1
+
+---
+
+## 💡 Approach
+
+This solution uses the **Binary Search Algorithm**.
+
+### Steps
+1. Initialize two pointers:
+   - `left = 0`
+   - `right = nums.length - 1`
+2. Find the middle element.
+3. Compare the middle element with the target.
+4. If equal, return the index.
+5. If target is greater, search the right half.
+6. Otherwise, search the left half.
+7. Repeat until the target is found or the search space becomes empty.
+
+---
+
+## ⏱ Complexity
+
+| Complexity | Value |
+|------------|-------|
+| Time | **O(log n)** |
+| Space | **O(1)** |
+
+---
+
+## ☕ Java Solution
+
+```java
+class Solution {
+    public int search(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] == target) {
+                return mid;
+            } 
+            else if (nums[mid] < target) {
+                left = mid + 1;
+            } 
+            else {
+                right = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+}
+```
+
+---
+
+## 🏷️ Tags
+
+- Binary Search
+- Array
+- Searching
+- Divide and Conquer
+
+---
+
+## 🚀 Author
+
+**Aditya Kumar**
+
+- B.Tech CSE
+- Parul University
+- GitHub: https://github.com/yourusername
