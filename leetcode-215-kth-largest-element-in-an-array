@@ -44,46 +44,21 @@ Quick Select avoids sorting the entire array, making it more efficient on averag
 ## ☕ Java Solution
 
 ```java
+import java.util.PriorityQueue;
+
 class Solution {
     public int findKthLargest(int[] nums, int k) {
-        int target = nums.length - k;
-        int left = 0;
-        int right = nums.length - 1;
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
-        while (left <= right) {
-            int pivotIndex = partition(nums, left, right);
+        for (int num : nums) {
+            minHeap.offer(num);
 
-            if (pivotIndex == target) {
-                return nums[pivotIndex];
-            } else if (pivotIndex < target) {
-                left = pivotIndex + 1;
-            } else {
-                right = pivotIndex - 1;
+            if (minHeap.size() > k) {
+                minHeap.poll();
             }
         }
 
-        return -1;
-    }
-
-    private int partition(int[] nums, int left, int right) {
-        int pivot = nums[right];
-        int i = left;
-
-        for (int j = left; j < right; j++) {
-            if (nums[j] <= pivot) {
-                swap(nums, i, j);
-                i++;
-            }
-        }
-
-        swap(nums, i, right);
-        return i;
-    }
-
-    private void swap(int[] nums, int i, int j) {
-        int temp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = temp;
+        return minHeap.peek();
     }
 }
 ```
